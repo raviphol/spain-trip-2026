@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>España 2026 · Raviphol, Jiayu & Haiyan</title>
+  <meta name="description" content="Interactive day-by-day travel companion for Spain (Dec 18–30, 2026) in English & Chinese: navigation, official links, tickets, flights, hotels, and checklists." />
+  <meta name="theme-color" content="#C84B31" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇪🇸</text></svg>" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-flag" aria-hidden="true">🇪🇸</span>
+          <div>
+            <h1 class="brand-title" id="brandTitle">España 2026</h1>
+            <p class="brand-sub" id="brandSub">Dec 18–30 · Raviphol, Jiayu &amp; Haiyan</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="clock-pill" id="liveClock" title="Spain (CET) vs California (PT)">
+            <span class="clock-item"><strong id="clockSpainLabel">CET</strong> <span id="clockSpain">--:--</span></span>
+            <span class="clock-sep">·</span>
+            <span class="clock-item"><strong id="clockSecondLabel">PT</strong> <span id="clockSecond">--:--</span></span>
+          </div>
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="zh">中文</button>
+          </div>
+          <button class="btn-today" id="btnToday" type="button" title="Jump to current trip day">Today</button>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <button class="nav-tab active" data-tab="days" type="button" id="navDays">📅 Day by Day</button>
+        <button class="nav-tab" data-tab="flights" type="button" id="navFlights">✈️ Flights</button>
+        <button class="nav-tab" data-tab="wallet" type="button" id="navWallet">🎟️ Tickets &amp; Stays</button>
+        <button class="nav-tab" data-tab="checklist" type="button" id="navChecklist">✅ Checklist <span class="badge-count" id="navCheckBadge"></span></button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- TAB 1: DAY BY DAY -->
+      <section class="tab-panel active" id="panel-days" aria-label="Day by Day Itinerary">
+        <div class="day-strip-wrap">
+          <div class="day-strip" id="dayStrip" role="tablist" aria-label="Select trip day"></div>
+        </div>
+        <div id="dayDetail" class="day-detail"></div>
+      </section>
+
+      <!-- TAB 2: FLIGHTS -->
+      <section class="tab-panel" id="panel-flights" aria-label="Flights and Live Status">
+        <div class="section-header">
+          <div>
+            <h2 id="flightsHeading">Flights &amp; Live Status</h2>
+            <p class="section-sub" id="flightsSub">Tap any flight to check real-time status, gates, or airline check-in.</p>
+          </div>
+          <div class="filter-pills" id="flightFilter"></div>
+        </div>
+        <div id="flightsList" class="cards-stack"></div>
+      </section>
+
+      <!-- TAB 3: TICKETS, STAYS & CAR -->
+      <section class="tab-panel" id="panel-wallet" aria-label="Tickets, Hotels, and Car Rental">
+        <div class="section-header">
+          <div>
+            <h2 id="walletHeading">Tickets, Stays &amp; Car</h2>
+            <p class="section-sub" id="walletSub">Quick-access confirmation codes, official websites, ticket links, hotels, and Avis rental.</p>
+          </div>
+        </div>
+
+        <h3 class="subsection-title" id="walletTicketsTitle">🎟️ Attraction Tickets</h3>
+        <div id="walletTickets" class="wallet-grid"></div>
+
+        <h3 class="subsection-title" id="walletHotelsTitle">🏨 Hotels &amp; Apartments</h3>
+        <div id="walletHotels" class="wallet-grid"></div>
+
+        <h3 class="subsection-title" id="walletCarTitle">🚗 Rental Car (Avis)</h3>
+        <div id="walletCar"></div>
+      </section>
+
+      <!-- TAB 4: CHECKLIST -->
+      <section class="tab-panel" id="panel-checklist" aria-label="Trip Checklist and Reminders">
+        <div class="section-header">
+          <div>
+            <h2 id="checklistHeading">To-dos &amp; Reminders</h2>
+            <p class="section-sub" id="checklistSub">Saved automatically on your device so you can check items off as you go.</p>
+          </div>
+          <div class="progress-summary" id="checklistProgress"></div>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="checklistBar"></div>
+        </div>
+        <div id="checklistItems" class="checklist-stack"></div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="mobile-tab active" data-tab="days" type="button">
+        <span class="m-icon">📅</span>
+        <span class="m-label" id="mLabelDays">Days</span>
+      </button>
+      <button class="mobile-tab" data-tab="flights" type="button">
+        <span class="m-icon">✈️</span>
+        <span class="m-label" id="mLabelFlights">Flights</span>
+      </button>
+      <button class="mobile-tab" data-tab="wallet" type="button">
+        <span class="m-icon">🎟️</span>
+        <span class="m-label" id="mLabelWallet">Tickets</span>
+      </button>
+      <button class="mobile-tab" data-tab="checklist" type="button">
+        <span class="m-icon">✅</span>
+        <span class="m-label" id="mLabelChecklist">To-Dos</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Photo Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js?v=5"></script>
+  <script src="./app.js?v=5"></script>
+</body>
+</html>
